@@ -1,0 +1,98 @@
+# MealKit UI (hand-written): the moves of the running chain and the buttons that go on, at the bottom of the screen (combo module).
+#   use chain modules/combo/ui/combo_chain.ui
+# View model: combo::ChainVm (modules/combo/view/ComboView.h). Text: modules/combo/strings (a project line with the same key wins).
+@format ui 1
+board combo_chain 1920 1080
+  frame chain
+    pos 560 850
+    size 800 hug
+    constraints center bottom
+    visible open
+    layout column
+    align center
+    gap 12
+    frame moves
+      size hug hug
+      layout row
+      align center
+      gap 8
+      list moves
+      frame move
+        size hug hug
+        layout row
+        padding 8 16
+        fill #000000A0
+        radius 8
+        frame mark
+          absolute
+          pos 0 0
+          size fill fill
+          visible now
+          stroke 2 #FFD27A
+          radius 8
+        end
+        text name
+          content {text}
+          fontSize 22
+          color #FFFFFF
+        end
+      end
+    end
+    frame next
+      size hug hug
+      layout row
+      align center
+      gap 12
+      list next
+      frame option
+        size hug hug
+        layout row
+        align center
+        gap 10
+        padding 10 16 10 10
+        fill #000000C8
+        radius 12
+        frame key
+          size 40 40
+          layout row
+          justify center
+          align center
+          fill #FFFFFF22
+          radius 8
+          frame lit
+            absolute
+            pos 0 0
+            size 40 40
+            visible ready
+            fill #3FA564
+            radius 8
+          end
+          frame waiting
+            absolute
+            pos 0 0
+            size 40 40
+            visible remembered
+            stroke 3 #FFD27A
+            radius 8
+          end
+          text button
+            content {button}
+            fontSize 24
+            color #FFFFFF
+          end
+        end
+        text name
+          content {text}
+          fontSize 24
+          color #FFFFFF
+        end
+        text hit
+          key combo.onHit
+          visible needsHit
+          fontSize 18
+          color #FFD27A
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,62 @@
+# MealKit combo moves (combo module). Copy to your project's assets/combo/ and change it.
+# Button 1 three times: slash, back slash, overhead. Button 2 kicks after a slash that hit, or ends the chain with a spin.
+@format combo 1
+
+move slash
+  title Slash
+  button 1
+  windup 0.2
+  active 0.1
+  recovery 0.4
+  damage 10
+  moveSpeed 0.5
+  animation sword_slash
+
+move backslash
+  title Back slash
+  button 1
+  after[0].move slash
+  windup 0.15
+  active 0.1
+  recovery 0.45
+  damage 12
+  moveSpeed 0.5
+  animation sword_backslash
+
+move overhead
+  title Overhead
+  button 1
+  after[0].move backslash
+  after[0].from 0.4
+  windup 0.35
+  active 0.15
+  recovery 0.6
+  damage 30
+  moveSpeed 0
+  animation sword_overhead
+
+# A cancel: it may start while the slash still hits, but only when that hit somebody
+move kick
+  title Kick
+  button 2
+  after[0].move slash
+  after[0].from 0.2
+  after[0].onHit true
+  windup 0.1
+  active 0.1
+  recovery 0.3
+  damage 8
+  moveSpeed 0.2
+  animation kick
+
+move spin
+  title Spin
+  button 2
+  after[0].move backslash
+  after[1].move kick
+  windup 0.25
+  active 0.3
+  recovery 0.5
+  damage 20
+  moveSpeed 0.8
+  animation sword_spin

@@ -1,0 +1,8 @@
+# Combo module text. Read under the project's assets/strings/en.txt: a project line with the same key wins.
+# The buttons are numbers until the project says what they are: combo.button1 = Light
+@format strings 1
+combo.button1 = 1
+combo.button2 = 2
+combo.button3 = 3
+combo.button4 = 4
+combo.onHit = after a hit
