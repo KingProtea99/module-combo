@@ -1,0 +1,6 @@
+@format strings 1
+combo.button1 = 1
+combo.button2 = 2
+combo.button3 = 3
+combo.button4 = 4
+combo.onHit = 命中后可衔接
