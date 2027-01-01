@@ -218,4 +218,5 @@ Saving a file while a match runs in the editor changes the running moves. Adding
 
 ## Version history
 
+- 0.1.1: the game text in Japanese, Chinese (Simplified and Traditional), Spanish, French, German and Brazilian Portuguese (machine translated)
 - 0.1.0: first version
