@@ -1,7 +1,7 @@
 # Combos
 
 Attack chains for melee fights: a press starts a slash, a second one at the right moment goes on with a back slash, a third with the big blow. Each move has a time before it hits, a time in which it hits and a time after it. Presses that come a little early are remembered, and some moves can cut the one before them short, if you like only when it hit somebody.
-- Version 0.1.0, engine 0.9.74 or newer, no other source modules needed (goes well with `health` and `effects`)
+- Version 0.2.0, engine 0.9.74 or newer, no other source modules needed (goes well with `health` and `effects`)
 - Moves: `assets/combo/*.combo`, example `docs/examples/sword.combo`
 - State: `combo::Fighter` (whole numbers only: it is hashed, saved in snapshots and rewound like other state)
 - Simulation: `sim/Combo.h` (rules), `sim/ComboFiles.h` (reading the files), `sim/ComboSystem.h` (module composition), screen: `view/ComboView.h`
@@ -15,9 +15,23 @@ Attack chains for melee fights: a press starts a slash, a second one at the righ
 
 ![The combo demo](images/demo.png)
 
+[Modules] > combo > **Moves** (also Window > Module Windows) shows the moves of your project on a timeline. Without any it makes the first file for you.
+
+![The Moves window](images/moves.png)
+
+- Each move is a bar: yellow before it hits, red while it hits, blue after that. Drag an edge to change the time.
+- The green bars below it are the moves that can follow. Drag their ends to change from when and until when the press counts, or the whole bar to move it. An outline waits for a hit. They catch at the edges of the move's parts.
+- The **+** beside a name adds a move that follows, a new one or one you have. **Add move** makes one that opens a chain.
+- The fields of the chosen move are on the right: its name, title, animation, button, damage, movement speed and which moves it follows.
+- **Try it**: press the buttons (or the keys 1 to 4) and watch the line run through the chain, by the same rules as the game. Switch **It hits** off to see what a miss changes.
+- Ctrl+wheel zooms, Shift+wheel moves along, Ctrl+Z and Ctrl+Y undo and redo. The file is written when you let go of the mouse, line by line, so your comments and order stay. A file somebody else changes is read again.
+- What is wrong with a chain is written below, with file and line. In solo play, a game that uses the `combo` system takes the change at once.
+
+The bars stand on the game's ticks: at 30 ticks a second 0.15 s becomes 5 ticks (0.17 s). The window doesn't show the animation itself; play the game for that.
+
 ## Writing moves
 
-Copy `modules/combo/docs/examples/sword.combo` to your project's `assets/combo/` and change it. All files in that folder together have at most 32 moves.
+The same as text. Copy `modules/combo/docs/examples/sword.combo` to your project's `assets/combo/` and change it. All files in that folder together have at most 32 moves.
 
 ```
 @format combo 1
@@ -218,5 +232,6 @@ Saving a file while a match runs in the editor changes the running moves. Adding
 
 ## Version history
 
+- 0.2.0: the Moves window, moves and chains on a timeline
 - 0.1.1: the game text in Japanese, Chinese (Simplified and Traditional), Spanish, French, German and Brazilian Portuguese (machine translated)
 - 0.1.0: first version
