@@ -1,5 +1,6 @@
 // Combo module tests: loading and its problems, the exact ticks of phases, windows and remembered presses, hits, interruptions, attack
 // speed, hashing and snapshots, the registered system in a composition with flow rows, view values, the example file.
+#include "combo/editor/MoveText.h"
 #include "combo/sim/Combo.h"
 #include "combo/sim/ComboFiles.h"
 #include "combo/sim/ComboSystem.h"
@@ -777,6 +778,43 @@ static void example(const std::string& moduleFolder) {
     CHECK(ui.find("key combo.onHit") != std::string::npos && ui.find("list moves") != std::string::npos && ui.find("list next") != std::string::npos);
 }
 
+// The Moves window's changes to the text: only the lines they are about, comments and order stay
+static void moveText() {
+    const std::string written = "# My moves\n@format combo 1\n\n# The first\nmove slash\n  title Slash # not a comment\n  button 1\n  # slow\n  windup 0.2\n\n# A cancel\nmove kick\n"
+                                "  button 2\n  after[0].move slash\n  after[0].from 0.2\n  after[1].move slash2\n  after[1].onHit true\n  active 0.1\n";
+    std::string t = written;
+    CHECK(edit::set(t, "slash", "windup", "0.35") && t.find("  # slow\n  windup 0.35\n\n# A cancel") != std::string::npos);
+    CHECK(edit::set(t, "slash", "windup", "0.2") && t == written && !edit::set(t, "none", "windup", "1"));
+    CHECK(edit::set(t, "slash", "recovery", "0.5") && t.find("  windup 0.2\n  recovery 0.5\n\n# A cancel") != std::string::npos);
+    CHECK(edit::set(t, "slash", "recovery", "") && t == written);
+    CHECK(edit::set(t, "kick", "after[0].until", "0.5") && t.find("after[0].from 0.2\n  after[0].until 0.5\n  after[1].move") != std::string::npos);
+    CHECK(edit::set(t, "kick", "windup", "0.1") && t.find("onHit true\n  windup 0.1\n  active 0.1\n") != std::string::npos);
+    CHECK(edit::get(written, "kick", "after[0].from") == "0.2" && edit::get(written, "slash", "title") == "Slash # not a comment" && edit::get(written, "slash", "active").empty());
+    t = written;
+    edit::removeAfter(t, "kick", 0);
+    CHECK(t.find("button 2\n  after[0].move slash2\n  after[0].onHit true\n  active") != std::string::npos);
+    t.clear();
+    edit::add(t, "a", {{"button", "1"}, {"after[0].move", ""}, {"windup", "0.2"}, {"recovery", "0.2"}});
+    edit::add(t, "b", {{"button", "1"}, {"after[0].move", "a"}, {"windup", "0.2"}});
+    CHECK(t == "@format combo 1\n\nmove a\n  button 1\n  windup 0.2\n  recovery 0.2\n\nmove b\n  button 1\n  after[0].move a\n  windup 0.2\n");
+    Files files;
+    std::vector<std::string> errors;
+    CHECK(load(files, {{"combo/a.combo", t}}, errors) && errors.empty() && files.book.move[1].afterCount == 1);
+    std::string noEnd = "@format combo 1\nmove a\n  button 1";
+    CHECK(edit::set(noEnd, "a", "windup", "1") && noEnd == "@format combo 1\nmove a\n  button 1\n  windup 1\n");
+    std::string windows = "@format combo 1\r\nmove a\r\n  button 1\r\n";
+    CHECK(edit::set(windows, "a", "windup", "1") && windows == "@format combo 1\r\nmove a\r\n  button 1\r\n  windup 1\r\n");
+
+    std::vector<edit::File> two{{"combo/a.combo", "", written}, {"combo/b.combo", "", "@format combo 1\nmove spin\n  after[0].move slash\n"}};
+    edit::rename(two, "slash", "cut");
+    CHECK(two[0].text.find("move cut\n  title Slash") != std::string::npos && two[0].text.find("after[0].move cut\n") != std::string::npos &&
+          two[0].text.find("slash2") != std::string::npos && two[1].text.find("after[0].move cut\n") != std::string::npos);
+    edit::remove(two, "cut");
+    CHECK(two[0].text == "# My moves\n@format combo 1\n\n# A cancel\nmove kick\n  button 2\n  after[0].move slash2\n  after[0].onHit true\n  active 0.1\n");
+    CHECK(two[1].text == "@format combo 1\nmove spin\n");
+    CHECK(edit::number(0.25f) == "0.25" && edit::number(1.0f) == "1" && edit::number(0.1f + 0.2f) == "0.3" && edit::number(0.0f) == "0");
+}
+
 int main() {
     compiling();
     reading();
@@ -788,6 +826,7 @@ int main() {
     determinism();
     composed();
     view();
+    moveText();
     example(COMBO_MODULE_DIR);
     if (g_failed) {
         std::printf("%d check(s) failed\n", g_failed);
