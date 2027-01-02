@@ -6,9 +6,9 @@ engine 0.9.74
 title Combos
 summary Attack chains with input windows, cancels on hit and exact hit timing
 category combat
-features Moves and chains on a timeline or as text | Early presses are remembered | Cancels that need a hit | Attack speed and staggers | Shows which buttons go on
+features Moves and chains on a timeline | Early presses are remembered | Cancels that need a hit | Attack speed and staggers | Shows which buttons go on
 summary.ko 입력 타이밍, 적중 시 캔슬, 정확한 타격 시점을 갖춘 연속 공격
-features.ko 타임라인이나 글로 만드는 동작과 연속기 | 조금 일찍 눌러도 기억하는 선입력 | 맞혀야 이어지는 캔슬 | 공격 속도와 경직 | 이어지는 버튼 표시
+features.ko 타임라인에서 만드는 동작과 연속기 | 조금 일찍 눌러도 기억하는 선입력 | 맞혀야 이어지는 캔슬 | 공격 속도와 경직 | 이어지는 버튼 표시
 tags gameplay combo attack melee fighting
 icon combat
 requires sim 0.1
